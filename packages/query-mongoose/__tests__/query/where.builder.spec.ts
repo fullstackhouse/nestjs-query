@@ -14,7 +14,7 @@ describe('WhereBuilder', (): void => {
   const expectFilter = <T = TestEntity>(
     filter: Filter<T>,
     expectedFilterQuery: FilterQuery<T>,
-    whereBuilder?: WhereBuilder<Document>
+    whereBuilder?: WhereBuilder<Document<unknown>>
   ): void => {
     const actual = (whereBuilder ?? createWhereBuilder()).build(filter)
     expect(actual).toEqual(expectedFilterQuery)
@@ -226,7 +226,7 @@ describe('WhereBuilder', (): void => {
             }
           ]
         },
-        whereBuilder
+        whereBuilder as unknown as WhereBuilder<Document<unknown>>
       )
     })
   })
