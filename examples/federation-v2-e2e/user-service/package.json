@@ -13,7 +13,7 @@
   "description": "",
   "dependencies": {
     "@apollo/server": "^5.2.0",
-    "@apollo/subgraph": "^2.12.1",
+    "@apollo/subgraph": "^2.17.0",
     "@as-integrations/express5": "^1.1.2",
     "@nestjs/apollo": "^13.4.5",
     "@nestjs/common": "^11.2.12",
