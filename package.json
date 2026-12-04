@@ -100,7 +100,7 @@
     "jest-extended": "4.0.2",
     "mongodb-memory-server": "9.3.0",
     "mysql2": "3.23.1",
-    "nx": "19.6.1",
+    "nx": "22.7.10",
     "passport": "0.7.0",
     "passport-jwt": "4.0.1",
     "passport-local": "1.0.0",
