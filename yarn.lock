@@ -423,7 +423,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@apollo/federation-internals@npm:2.10.5":
+"@apollo/federation-internals@npm:2.10.5, @apollo/federation-internals@npm:^2.2.3":
   version: 2.10.5
   resolution: "@apollo/federation-internals@npm:2.10.5"
   dependencies:
@@ -434,20 +434,6 @@ __metadata:
   peerDependencies:
     graphql: ^16.5.0
   checksum: 10/759d5875299551bc0f26930761069fd6b5f1ca8f327c73bd5ffe34a23c3fe658b6908c91fbaae723e4856bd7a1a5bfa5336a082080520c4a6fea4d204226530a
-  languageName: node
-  linkType: hard
-
-"@apollo/federation-internals@npm:^2.2.3":
-  version: 2.9.3
-  resolution: "@apollo/federation-internals@npm:2.9.3"
-  dependencies:
-    "@types/uuid": "npm:^9.0.0"
-    chalk: "npm:^4.1.0"
-    js-levenshtein: "npm:^1.1.6"
-    uuid: "npm:^9.0.0"
-  peerDependencies:
-    graphql: ^16.5.0
-  checksum: 10/3c5af57c93f01eefaa179e17525bd9419f41e2d769005b1f37872ddb06e5f225d828ae022960d3a6cb1bba06645052df2549749388c445cba948b80decfce069
   languageName: node
   linkType: hard
 
