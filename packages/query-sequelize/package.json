@@ -24,7 +24,6 @@
   ],
   "dependencies": {
     "camel-case": "^4.1.2",
-    "lodash.pick": "4.4.0",
     "tslib": "^2.8.1"
   },
   "peerDependencies": {
