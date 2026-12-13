@@ -1,10 +1,18 @@
 import { TypeMetadataStorage } from '@nestjs/graphql'
-import { EnumMetadata } from '@nestjs/graphql/dist/schema-builder/metadata'
-import { ObjectTypeMetadata } from '@nestjs/graphql/dist/schema-builder/metadata/object-type.metadata'
-import { LazyMetadataStorage } from '@nestjs/graphql/dist/schema-builder/storages/lazy-metadata.storage'
 import { Class } from '@ptc-org/nestjs-query-core'
 
 import { UnregisteredObjectType } from '../types/type.errors'
+
+type ObjectTypeMetadata = ReturnType<typeof TypeMetadataStorage.getObjectTypesMetadata>[number]
+type EnumMetadata = ReturnType<typeof TypeMetadataStorage.getEnumsMetadata>[number]
+
+/**
+ * `@nestjs/graphql` keeps its lazy metadata storage (where `registerEnumType` queues enums) on this
+ * global in every supported version (11 to 13). Reading it avoids a deep import of
+ * `dist/schema-builder/storages/lazy-metadata.storage`, which `@nestjs/graphql` >= 13.3 no longer
+ * resolves without a file extension because its package `exports` map forbids it.
+ */
+type LazyMetadataStorageGlobal = { GqlLazyMetadataStorageHost?: { load(): void } }
 
 /**
  * @internal
@@ -27,7 +35,8 @@ export function getGraphqlObjectName<DTO>(DTOClass: Class<DTO>, notFoundMsg: str
 
 // eslint-disable-next-line @typescript-eslint/ban-types
 export function getGraphqlEnumMetadata(objType: object): EnumMetadata | undefined {
-  // hack to get enums loaded it may break in the future :(
-  LazyMetadataStorage.load()
+  // Enums registered with registerEnumType stay queued until the lazy metadata is loaded.
+  const { GqlLazyMetadataStorageHost } = globalThis as LazyMetadataStorageGlobal
+  GqlLazyMetadataStorageHost?.load()
   return TypeMetadataStorage.getEnumsMetadata().find((o) => o.ref === objType)
 }

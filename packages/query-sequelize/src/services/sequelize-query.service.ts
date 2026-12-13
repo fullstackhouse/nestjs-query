@@ -13,11 +13,11 @@ import {
   UpdateManyResponse,
   UpdateOneOptions
 } from '@ptc-org/nestjs-query-core'
-import lodashPick from 'lodash.pick'
 import { WhereOptions } from 'sequelize'
 import { MakeNullishOptional } from 'sequelize/types/utils'
 import { Model, ModelCtor } from 'sequelize-typescript'
 
+import { pick } from '../common/pick'
 import { AggregateBuilder, FilterQueryBuilder } from '../query'
 import { RelationQueryService } from './relation-query.service'
 
@@ -244,7 +244,7 @@ export class SequelizeQueryService<Entity extends Model<Entity, Partial<Entity>>
         return {}
       }
 
-      return lodashPick(raw, changed)
+      return pick(raw as Partial<Entity>, changed as (keyof Entity)[])
     }
 
     return record as Partial<Entity>
