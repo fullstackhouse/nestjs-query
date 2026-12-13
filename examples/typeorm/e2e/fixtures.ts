@@ -15,18 +15,15 @@ export const refresh = async (dataSource: DataSource): Promise<void> => {
   const subTaskRepo = dataSource.getRepository(SubTaskEntity)
   const tagsRepo = dataSource.getRepository(TagEntity)
 
-  const yesterdayOrTomorrow = new Date()
-  if (yesterdayOrTomorrow.getDate() === 1) {
-    yesterdayOrTomorrow.setDate(yesterdayOrTomorrow.getDate() + 1)
-  } else {
-    yesterdayOrTomorrow.setDate(yesterdayOrTomorrow.getDate() - 1)
-  }
-
-  const urgentTag = await tagsRepo.save({ name: 'Urgent', fakeDate: yesterdayOrTomorrow })
-  const homeTag = await tagsRepo.save({ name: 'Home' })
-  const workTag = await tagsRepo.save({ name: 'Work' })
-  const questionTag = await tagsRepo.save({ name: 'Question' })
-  const blockedTag = await tagsRepo.save({ name: 'Blocked' })
+  // Fixed dates, not ones relative to now: the date groupBy e2e must give the same groups on every day.
+  // Wed 10 and Thu 11 Jan 2024 are two days in one month, one year, one Sunday-start MySQL week (%X-%V)
+  // and one Postgres WW week (days 8-14). Noon UTC keeps each calendar day in any time zone within ±11h.
+  const urgentTag = await tagsRepo.save({ name: 'Urgent', fakeDate: new Date('2024-01-10T12:00:00Z') })
+  const otherTagDate = new Date('2024-01-11T12:00:00Z')
+  const homeTag = await tagsRepo.save({ name: 'Home', fakeDate: otherTagDate })
+  const workTag = await tagsRepo.save({ name: 'Work', fakeDate: otherTagDate })
+  const questionTag = await tagsRepo.save({ name: 'Question', fakeDate: otherTagDate })
+  const blockedTag = await tagsRepo.save({ name: 'Blocked', fakeDate: otherTagDate })
 
   const todoItems = await todoRepo.save([
     { title: 'Create Nest App', completed: true, priority: 0, tags: [urgentTag, homeTag] },
